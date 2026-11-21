@@ -37,39 +37,40 @@
             // 
             // lblStudnentName
             // 
-            lblStudnentName.AutoSize = true;
+            lblStudnentName.AutoEllipsis = true;
             lblStudnentName.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStudnentName.Location = new Point(0, 0);
             lblStudnentName.Name = "lblStudnentName";
-            lblStudnentName.Size = new Size(140, 28);
+            lblStudnentName.Size = new Size(257, 28);
             lblStudnentName.TabIndex = 0;
-            lblStudnentName.Text = "Student name";
+            lblStudnentName.Text = "Cosima Francesca Moretti";
             // 
             // lblClassName
             // 
-            lblClassName.AutoSize = true;
+            lblClassName.AutoEllipsis = true;
             lblClassName.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblClassName.Location = new Point(224, 3);
+            lblClassName.Location = new Point(263, 5);
             lblClassName.Name = "lblClassName";
-            lblClassName.Size = new Size(84, 23);
+            lblClassName.Size = new Size(48, 23);
             lblClassName.TabIndex = 1;
-            lblClassName.Text = " Liverpool";
+            lblClassName.Text = "STR";
+            lblClassName.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // lblDescription
             // 
-            lblDescription.AutoSize = true;
+            lblDescription.AutoEllipsis = true;
             lblDescription.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblDescription.ForeColor = Color.DimGray;
             lblDescription.Location = new Point(3, 28);
             lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(97, 17);
+            lblDescription.Size = new Size(150, 17);
             lblDescription.TabIndex = 2;
-            lblDescription.Text = "Base Quantities";
+            lblDescription.Text = "Base Quantities practice";
             // 
             // btnRate
             // 
             btnRate.BackColor = Color.FromArgb(4, 45, 99);
-            btnRate.FlatStyle = FlatStyle.Popup;
+            btnRate.FlatStyle = FlatStyle.Flat;
             btnRate.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRate.ForeColor = Color.White;
             btnRate.Location = new Point(239, 51);
@@ -92,6 +93,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             Controls.Add(lblSubmited);
             Controls.Add(btnRate);
             Controls.Add(lblDescription);

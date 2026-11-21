@@ -42,5 +42,7 @@ namespace TugasKelompokHayyuk.Views.UserControls.CardsUc
             get { return DateTime.TryParse(lblSubmited.Text, out DateTime result) ? result : DateTime.MinValue; }
             set { lblSubmited.Text = value.ToString("yyyy-MM-dd HH:mm:ss"); }
         }
+
+       
     }
 }

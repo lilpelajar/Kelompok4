@@ -42,8 +42,13 @@
             label6 = new Label();
             dgvSchedules = new DataGridView();
             panel5 = new Panel();
-            flowLayoutPanel1 = new FlowLayoutPanel();
+            flpNotGradedStudent = new FlowLayoutPanel();
             panel6 = new Panel();
+            lblSubmited = new Label();
+            button1 = new Button();
+            lblDescription = new Label();
+            label1 = new Label();
+            label10 = new Label();
             label7 = new Label();
             panel9 = new Panel();
             dgvCoursesTable = new DataGridView();
@@ -62,16 +67,11 @@
             panel2 = new Panel();
             lblNotGraded = new Label();
             label4 = new Label();
-            lblSubmited = new Label();
-            button1 = new Button();
-            lblDescription = new Label();
-            label1 = new Label();
-            label10 = new Label();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSchedules).BeginInit();
             panel5.SuspendLayout();
-            flowLayoutPanel1.SuspendLayout();
+            flpNotGradedStudent.SuspendLayout();
             panel6.SuspendLayout();
             panel9.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCoursesTable).BeginInit();
@@ -172,7 +172,7 @@
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(15, 46, 87);
-            panel5.Controls.Add(flowLayoutPanel1);
+            panel5.Controls.Add(flpNotGradedStudent);
             panel5.Controls.Add(label7);
             panel5.Location = new Point(569, 364);
             panel5.Name = "panel5";
@@ -180,14 +180,14 @@
             panel5.TabIndex = 10;
             panel5.Paint += panel5_Paint;
             // 
-            // flowLayoutPanel1
+            // flpNotGradedStudent
             // 
-            flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.Controls.Add(panel6);
-            flowLayoutPanel1.Location = new Point(2, 39);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(341, 184);
-            flowLayoutPanel1.TabIndex = 8;
+            flpNotGradedStudent.AutoScroll = true;
+            flpNotGradedStudent.Controls.Add(panel6);
+            flpNotGradedStudent.Location = new Point(2, 39);
+            flpNotGradedStudent.Name = "flpNotGradedStudent";
+            flpNotGradedStudent.Size = new Size(341, 184);
+            flpNotGradedStudent.TabIndex = 8;
             // 
             // panel6
             // 
@@ -201,6 +201,59 @@
             panel6.Name = "panel6";
             panel6.Size = new Size(311, 88);
             panel6.TabIndex = 0;
+            // 
+            // lblSubmited
+            // 
+            lblSubmited.AutoSize = true;
+            lblSubmited.Location = new Point(4, 67);
+            lblSubmited.Name = "lblSubmited";
+            lblSubmited.Size = new Size(143, 20);
+            lblSubmited.TabIndex = 9;
+            lblSubmited.Text = "2026-11-10 14:30:00";
+            // 
+            // button1
+            // 
+            button1.BackColor = Color.FromArgb(4, 45, 99);
+            button1.FlatStyle = FlatStyle.Popup;
+            button1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(239, 51);
+            button1.Name = "button1";
+            button1.Size = new Size(69, 34);
+            button1.TabIndex = 8;
+            button1.Text = "Rate";
+            button1.UseVisualStyleBackColor = false;
+            // 
+            // lblDescription
+            // 
+            lblDescription.AutoSize = true;
+            lblDescription.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblDescription.ForeColor = Color.DimGray;
+            lblDescription.Location = new Point(4, 30);
+            lblDescription.Name = "lblDescription";
+            lblDescription.Size = new Size(97, 17);
+            lblDescription.TabIndex = 7;
+            lblDescription.Text = "Base Quantities";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label1.Location = new Point(225, 5);
+            label1.Name = "label1";
+            label1.Size = new Size(84, 23);
+            label1.TabIndex = 6;
+            label1.Text = " Liverpool";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label10.Location = new Point(1, 2);
+            label10.Name = "label10";
+            label10.Size = new Size(140, 28);
+            label10.TabIndex = 5;
+            label10.Text = "Student name";
             // 
             // label7
             // 
@@ -454,59 +507,6 @@
             label4.Text = "Not Graded";
             label4.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // lblSubmited
-            // 
-            lblSubmited.AutoSize = true;
-            lblSubmited.Location = new Point(4, 67);
-            lblSubmited.Name = "lblSubmited";
-            lblSubmited.Size = new Size(143, 20);
-            lblSubmited.TabIndex = 9;
-            lblSubmited.Text = "2026-11-10 14:30:00";
-            // 
-            // button1
-            // 
-            button1.BackColor = Color.FromArgb(4, 45, 99);
-            button1.FlatStyle = FlatStyle.Popup;
-            button1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(239, 51);
-            button1.Name = "button1";
-            button1.Size = new Size(69, 34);
-            button1.TabIndex = 8;
-            button1.Text = "Rate";
-            button1.UseVisualStyleBackColor = false;
-            // 
-            // lblDescription
-            // 
-            lblDescription.AutoSize = true;
-            lblDescription.Font = new Font("Segoe UI", 7.8F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblDescription.ForeColor = Color.DimGray;
-            lblDescription.Location = new Point(4, 30);
-            lblDescription.Name = "lblDescription";
-            lblDescription.Size = new Size(97, 17);
-            lblDescription.TabIndex = 7;
-            lblDescription.Text = "Base Quantities";
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label1.Location = new Point(225, 5);
-            label1.Name = "label1";
-            label1.Size = new Size(84, 23);
-            label1.TabIndex = 6;
-            label1.Text = " Liverpool";
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label10.Location = new Point(1, 2);
-            label10.Name = "label10";
-            label10.Size = new Size(140, 28);
-            label10.TabIndex = 5;
-            label10.Text = "Student name";
-            // 
             // GuruDashboardUc
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -527,7 +527,7 @@
             panel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvSchedules).EndInit();
             panel5.ResumeLayout(false);
-            flowLayoutPanel1.ResumeLayout(false);
+            flpNotGradedStudent.ResumeLayout(false);
             panel6.ResumeLayout(false);
             panel6.PerformLayout();
             panel9.ResumeLayout(false);
@@ -570,7 +570,7 @@
         private Label lblTeachingSchedule;
         private Label lblAttendance;
         private Label lblNotGraded;
-        private FlowLayoutPanel flowLayoutPanel1;
+        private FlowLayoutPanel flpNotGradedStudent;
         private Panel panel6;
         private Label lblSubmited;
         private Button button1;

@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Runtime.InteropServices.Marshalling;
 using System.Text;
+using System.Threading.Tasks.Sources;
 using TugasKelompokHayyuk.Config;
 
 namespace TugasKelompokHayyuk.Repository
@@ -25,13 +27,40 @@ namespace TugasKelompokHayyuk.Repository
                 using (MySqlCommand cmd = new MySqlCommand(query,conn))
                 {
                     cmd.Parameters.AddWithValue("@username", username);
-                    using(MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                    using(MySqlDataAdapter adapter = new (cmd))
                     {
                         adapter.Fill(dataTable);
                     }
                 }
             }
             return dataTable;
+        }
+
+        public DataTable ReadStudentGradeIsNull(string username)
+        {
+            DataTable dt = new DataTable();
+            using(var conn = MyConnection())
+            {
+                conn.Open();
+                string query = @"SELECT classes.class_name, u.full_name, grades.description, grades.created_at
+                                 FROM teacher_subject
+                                 JOIN grades ON grades.teacher_subject_id = teacher_subject.id
+                                 JOIN students ON students.id = grades.student_id
+                                 JOIN classes ON classes.id = students.class_id
+                                 JOIN users AS u  ON u.id = students.user_id
+                                 JOIN teachers ON teachers.id = teacher_subject.teacher_id
+                                 JOIN users AS ug ON ug.id = teachers.user_id
+                                 WHERE ug.username = @username AND grades.score = 0;";
+                using (MySqlCommand cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@username", username);
+                    using(MySqlDataAdapter adapter = new(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+            return dt;
         }
 
         public int GetTeachingScheduleAgg(string username) 
@@ -78,5 +107,8 @@ namespace TugasKelompokHayyuk.Repository
             }        
             return notgraded;
         }
+
+        
+
     }
 }
