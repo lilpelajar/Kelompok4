@@ -7,6 +7,7 @@ using System.Text;
 using System.Windows.Forms;
 using TugasKelompokHayyuk.Models;
 using TugasKelompokHayyuk.Repository;
+using TugasKelompokHayyuk.Services;
 using TugasKelompokHayyuk.Views.UserControls.CardsUc;
 
 namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
@@ -14,6 +15,7 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
     public partial class GuruDashboardUc : UserControl
     {
         TeacherDashboardRepo teacherDashboardRepo = new TeacherDashboardRepo();
+        TeacherService teacherService = new TeacherService();
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public UserModels LoginUser { get; set; }
         public GuruDashboardUc()
@@ -29,25 +31,14 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
         private void GuruDashboardUc_Load(object sender, EventArgs e)
         {
             lblWelcomeTeacher.Text = "Welcome, " + LoginUser.Username ?? "guest";
-            flpNotGradedStudent.Controls.Clear();
-            
-                DataTable dt = teacherDashboardRepo.ReadStudentGradeIsNull(LoginUser.Username);
-                foreach (DataRow row in dt.Rows)
-                {
-                    CardNotGradedUc notGradedUc = new CardNotGradedUc
-                    {
-                        StudentName = row["full_name"].ToString(),
-                        Description = row["description"].ToString(),
-                        ClassaName = row["class_name"].ToString().PadRight(3).Substring(0, 3).Trim().ToUpper()
-                        
-                    };
-                    flpNotGradedStudent.Controls.Add(notGradedUc);
-                }
-                
-            
             dgvSchedules.DataSource = teacherDashboardRepo.ReadTodaySchedule(LoginUser.Username);
             lblTeachingSchedule.Text = teacherDashboardRepo.GetTeachingScheduleAgg(LoginUser.Username).ToString();
             lblNotGraded.Text = teacherDashboardRepo.GetNotGradedAgg(LoginUser.Username).ToString();
+
+            DataTable dt = teacherDashboardRepo.ReadStudentGradeIsNull(LoginUser.Username);
+            FlowLayoutPanel flp = flpNotGradedStudent;
+            teacherService.GetNotGradedCard(flp, dt);
+            
 
         }
 

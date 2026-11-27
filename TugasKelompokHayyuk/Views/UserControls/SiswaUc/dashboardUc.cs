@@ -36,6 +36,7 @@ namespace TugasKelompokHayyuk.Views.UserControls.SiswaUc
                 {
                     CardAssignmentUc cardAssignmentUc = new CardAssignmentUc();
                     cardAssignmentUc.SubjectName = row["subject_name"].ToString();
+                    
                     flpAssigmentCard.Controls.Add(cardAssignmentUc);
                 }
 

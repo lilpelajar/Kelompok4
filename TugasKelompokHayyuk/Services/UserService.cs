@@ -151,5 +151,13 @@ namespace TugasKelompokHayyuk.Services
             
             return true;
         }
+
+        public string apakek (string apakek)
+        {
+            return apakek;
+        }
+
+
+
     }
 }
