@@ -25,10 +25,12 @@ namespace TugasKelompokHayyuk.Services
                 };
                 flp.Controls.Add(notGradedUc);
             }
+            
         }
 
         public CardStudentsUc ShowAllStudentsCard(FlowLayoutPanel flp, DataTable dt)
         {
+            flp.Controls.Clear();
             CardStudentsUc cardStudentsUc = new();
 
             foreach (DataRow row in dt.Rows)
@@ -41,10 +43,38 @@ namespace TugasKelompokHayyuk.Services
                 };
                 flp.Controls.Add(cardStudentsUc);
             }
-            flp.Refresh();
             return cardStudentsUc;
         }
 
+        public void StudentsCardFiltered(FlowLayoutPanel flp, string filtered)
+        {
+
+            DataTable dt;
+            switch (filtered)
+            {
+                case "ALL":
+                    dt = TeacherDashboardRepo.ShowAllStudents();
+                    break;
+                case "XII":
+                case "XI":
+                case "X":
+                    dt = TeacherDashboardRepo.ShowStudentsFiltered(filtered);
+                    break;
+                default:
+                    dt = TeacherDashboardRepo.ShowAllStudents();
+                    break;
+            }
+
+            ShowAllStudentsCard(flp, dt);
+        }
+
+        public DataTable SearchStudents(string keyword, FlowLayoutPanel flp)
+        {
+            DataTable dt = new();
+            dt = TeacherDashboardRepo.SearchStudents(keyword);
+            ShowAllStudentsCard(flp, dt);
+            return TeacherDashboardRepo.SearchStudents(keyword);
+        }
         
     }
 

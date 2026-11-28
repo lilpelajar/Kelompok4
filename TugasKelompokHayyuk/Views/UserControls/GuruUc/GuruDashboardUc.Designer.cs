@@ -176,7 +176,6 @@
             panel5.Name = "panel5";
             panel5.Size = new Size(320, 226);
             panel5.TabIndex = 10;
-
             // 
             // flpNotGradedStudent
             // 
@@ -273,7 +272,6 @@
             panel9.Name = "panel9";
             panel9.Size = new Size(338, 615);
             panel9.TabIndex = 11;
-
             // 
             // dgvCoursesTable
             // 
@@ -362,6 +360,7 @@
             txtSearchStudent.PlaceholderText = "Search student";
             txtSearchStudent.Size = new Size(379, 31);
             txtSearchStudent.TabIndex = 9;
+            txtSearchStudent.TextChanged += txtSearchStudent_TextChanged;
             // 
             // panel11
             // 

@@ -16,7 +16,7 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
     {
         TeacherDashboardRepo teacherDashboardRepo = new TeacherDashboardRepo();
         TeacherService teacherService = new TeacherService();
-        StudentModels studentModels = new StudentModels();
+
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public UserModels LoginUser { get; set; }
         public GuruDashboardUc()
@@ -29,6 +29,10 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
 
         }
 
+        private void LoadCard()
+        {
+            teacherService.StudentsCardFiltered(flpShowAllStudents, cmbFilter.Text);
+        }
         private void GuruDashboardUc_Load(object sender, EventArgs e)
         {
             lblWelcomeTeacher.Text = "Welcome, " + LoginUser.Username ?? "guest";
@@ -37,20 +41,20 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
             lblNotGraded.Text = teacherDashboardRepo.GetNotGradedAgg(LoginUser.Username).ToString();
 
             DataTable dt = teacherDashboardRepo.ReadStudentGradeIsNull(LoginUser.Username);
-            FlowLayoutPanel flp = flpNotGradedStudent;
-            teacherService.GetNotGradedCard(flp, dt);
+            teacherService.GetNotGradedCard(flpNotGradedStudent, dt);
 
-
-            DataTable dt2 = teacherDashboardRepo.ShowAllStudents(studentModels);
-            FlowLayoutPanel flp2 = flpShowAllStudents;
-            teacherService.ShowAllStudentsCard(flp2, dt2);
-
-
+            LoadCard();
         }
 
         private void cmbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
-            
+            LoadCard();
+        }
+
+        private void txtSearchStudent_TextChanged(object sender, EventArgs e)
+        {
+            teacherService.SearchStudents(txtSearchStudent.Text, flpShowAllStudents);
+           
         }
     }
 }

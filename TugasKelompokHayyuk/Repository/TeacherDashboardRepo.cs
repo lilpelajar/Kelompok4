@@ -110,7 +110,7 @@ namespace TugasKelompokHayyuk.Repository
             return notgraded;
         }
 
-        public DataTable ShowAllStudents(StudentModels studentModels)
+        public DataTable ShowAllStudents()
         {
             DataTable dataTable = new ();
             
@@ -129,7 +129,7 @@ namespace TugasKelompokHayyuk.Repository
            return dataTable;
         }
 
-        public DataTable ShowStudentsFiltered(StudentModels studentModels)
+        public DataTable ShowStudentsFiltered(string grade)
         {
             DataTable dataTable = new();
             using(var conn = MyConnection())
@@ -142,7 +142,7 @@ namespace TugasKelompokHayyuk.Repository
                                  WHERE classes.grade_level = @grade_level";
                 using(MySqlCommand cmd = new MySqlCommand(query, conn))
                 {
-                    cmd.Parameters.AddWithValue("@grade_level", studentModels.Class);
+                    cmd.Parameters.AddWithValue("@grade_level", grade);
                     using(MySqlDataAdapter adapter = new(cmd))
                     {
                         adapter.Fill(dataTable);
@@ -152,6 +152,29 @@ namespace TugasKelompokHayyuk.Repository
             return dataTable;
         }
 
+        public DataTable SearchStudents(string keyword)
+        {
+            DataTable dt = new();
+            using(var conn = MyConnection())
+            {
+                conn.Open();
+                string query = @"SELECT users.full_name, students.student_number, classes.grade_level, classes.class_name
+                                 FROM students 
+                                 JOIN users ON users.id = students.user_id
+                                 JOIN classes ON classes.id = students.class_id
+                                 WHERE classes.grade_level LIKE @keyword OR users.full_name LIKE @keyword OR students.student_number LIKE @keyword
+                                 OR classes.grade_level LIKE @keyword OR classes.class_name LIKE @keyword;";
+                using(MySqlCommand cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@keyword", $"%{keyword}%");
+                    using(MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
+                    {
+                        adapter.Fill(dt);
+                    }
+                }
+            }
+            return dt;
+        }
 
 
     }
