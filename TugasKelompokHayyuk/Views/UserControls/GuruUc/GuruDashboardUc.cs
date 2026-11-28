@@ -45,21 +45,12 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
             FlowLayoutPanel flp2 = flpShowAllStudents;
             teacherService.ShowAllStudentsCard(flp2, dt2);
 
-        }
-
-        private void panel9_Paint(object sender, PaintEventArgs e)
-        {
 
         }
 
-        private void panel5_Paint(object sender, PaintEventArgs e)
+        private void cmbFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
-
-        }
-
-        private void panel7_Paint(object sender, PaintEventArgs e)
-        {
-
+            
         }
     }
 }

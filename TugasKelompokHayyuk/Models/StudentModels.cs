@@ -10,6 +10,7 @@ namespace TugasKelompokHayyuk.Models
         public decimal Score { get; set; }
         public string TeacherName { get; set; }
         public string Username { get; set; }
+        public string Class {  get; set; }
 
 
     }

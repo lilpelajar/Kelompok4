@@ -1,16 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Globalization;
 using System.Text;
 using TugasKelompokHayyuk.Models;
+using TugasKelompokHayyuk.Repository;
 using TugasKelompokHayyuk.Views.UserControls.CardsUc;
 
 namespace TugasKelompokHayyuk.Services
 {
     public class TeacherService
     {
+        TeacherDashboardRepo TeacherDashboardRepo = new();
         public void GetNotGradedCard(FlowLayoutPanel flp, DataTable dt)
         {
+            flp.Controls.Clear();
             foreach (DataRow row in dt.Rows)
             {
                 CardNotGradedUc notGradedUc = new()
@@ -37,9 +41,11 @@ namespace TugasKelompokHayyuk.Services
                 };
                 flp.Controls.Add(cardStudentsUc);
             }
+            flp.Refresh();
             return cardStudentsUc;
         }
 
+        
     }
 
 }

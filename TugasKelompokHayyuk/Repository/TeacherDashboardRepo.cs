@@ -110,7 +110,7 @@ namespace TugasKelompokHayyuk.Repository
             return notgraded;
         }
 
-        public DataTable ShowAllStudents (StudentModels studentModels)
+        public DataTable ShowAllStudents(StudentModels studentModels)
         {
             DataTable dataTable = new ();
             
@@ -128,6 +128,31 @@ namespace TugasKelompokHayyuk.Repository
             }
            return dataTable;
         }
+
+        public DataTable ShowStudentsFiltered(StudentModels studentModels)
+        {
+            DataTable dataTable = new();
+            using(var conn = MyConnection())
+            {
+                conn.Open();
+                string query = @"SELECT users.full_name, students.student_number, classes.grade_level, classes.class_name
+                                 FROM students 
+                                 JOIN users ON users.id = students.user_id
+                                 JOIN classes ON classes.id = students.class_id
+                                 WHERE classes.grade_level = @grade_level";
+                using(MySqlCommand cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@grade_level", studentModels.Class);
+                    using(MySqlDataAdapter adapter = new(cmd))
+                    {
+                        adapter.Fill(dataTable);
+                    }
+                }
+            }
+            return dataTable;
+        }
+
+
 
     }
 }
