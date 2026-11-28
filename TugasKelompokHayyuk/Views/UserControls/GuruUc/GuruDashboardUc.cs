@@ -16,6 +16,7 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
     {
         TeacherDashboardRepo teacherDashboardRepo = new TeacherDashboardRepo();
         TeacherService teacherService = new TeacherService();
+        StudentModels studentModels = new StudentModels();
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public UserModels LoginUser { get; set; }
         public GuruDashboardUc()
@@ -38,7 +39,11 @@ namespace TugasKelompokHayyuk.Views.UserControls.GuruUc
             DataTable dt = teacherDashboardRepo.ReadStudentGradeIsNull(LoginUser.Username);
             FlowLayoutPanel flp = flpNotGradedStudent;
             teacherService.GetNotGradedCard(flp, dt);
-            
+
+
+            DataTable dt2 = teacherDashboardRepo.ShowAllStudents(studentModels);
+            FlowLayoutPanel flp2 = flpShowAllStudents;
+            teacherService.ShowAllStudentsCard(flp2, dt2);
 
         }
 

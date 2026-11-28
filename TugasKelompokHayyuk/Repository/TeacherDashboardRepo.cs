@@ -6,11 +6,13 @@ using System.Runtime.InteropServices.Marshalling;
 using System.Text;
 using System.Threading.Tasks.Sources;
 using TugasKelompokHayyuk.Config;
+using TugasKelompokHayyuk.Models;
 
 namespace TugasKelompokHayyuk.Repository
 {
     public class TeacherDashboardRepo : database
     {
+       
         public DataTable ReadTodaySchedule(string username)
         {
             DataTable dataTable = new DataTable();
@@ -108,7 +110,24 @@ namespace TugasKelompokHayyuk.Repository
             return notgraded;
         }
 
-        
+        public DataTable ShowAllStudents (StudentModels studentModels)
+        {
+            DataTable dataTable = new ();
+            
+            using (var conn = MyConnection())
+            {
+                conn.Open();
+                string query = @"SELECT users.full_name, students.student_number, classes.grade_level, classes.class_name
+                                 FROM students 
+                                 JOIN users ON users.id = students.user_id
+                                 JOIN classes ON classes.id = students.class_id";
+                using (MySqlDataAdapter adapter = new(query, conn))
+                {
+                    adapter.Fill(dataTable);
+                }
+            }
+           return dataTable;
+        }
 
     }
 }
